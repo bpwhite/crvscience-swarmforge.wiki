@@ -74,7 +74,7 @@ All single-key shortcuts automatically yield when typing in any text field (`!ct
 | `Secondary-Drag` | Pan viewport freely |
 | `Scroll Wheel` | Zoom camera (`6.0x..95.0x`) |
 | `Shift + Click` | Continuous bay placement while `Click Floor` mode is armed |
-| `Ctrl+K` / `Cmd+K` | Open fuzzy Command Palette across factory blueprints, overlays, speed presets & KPI exports |
+| `Ctrl+K` / `Cmd+K` | Open keyboard-navigable (`Up`/`Down`/`Enter`) Command Palette across blueprints, overlays, speed presets, Pipeline Audit & KPI exports |
 | `Esc` | Dismiss Command Palette / About -> Cancel placement mode -> Deselect entity |
 | `F1` | Toggle About & Shortcuts Cheat Sheet modal |
 
@@ -105,12 +105,14 @@ cargo run --release -- --headless-screenshot validation/view1.png --screenshot-v
 | `--export-json <PATH>` | — | Export final state JSON after `--headless-ticks` |
 | `--export-kpi-json <PATH>` | — | Export factory throughput, bottleneck utilization & swarm energy-efficiency KPI digest JSON |
 | `--export-kpi-csv <PATH>` | — | Export factory throughput, bottleneck utilization & swarm energy-efficiency KPI digest CSV |
+| `--export-audit-json <PATH>` | — | Export stage-by-stage pipeline bottleneck, Little's Law WIP & A* corridor congestion audit JSON |
+| `--export-audit-csv <PATH>` | — | Export stage-by-stage pipeline bottleneck, Little's Law WIP & A* corridor congestion audit CSV |
 | `--headless-screenshot <PATH>` | — | Render `1600x1000` offscreen RGBA PNG without opening a window |
 | `--screenshot-view <1\|2\|3>` | `1` | Select preset camera/scene for `--headless-screenshot` |
 
 ## Validation Suite & Empirical Metrics
 
-Run `$env:CARGO_BUILD_JOBS='2'; cargo test --release` (`27` unit tests across `src/`, `2` integration tests in `tests/integration_r2.rs`):
+Run `$env:CARGO_BUILD_JOBS='4'; cargo test --release` (`29` unit tests across `src/`, `2` integration tests in `tests/integration_r2.rs`):
 
 | Test / Module | Verified Scientific / System Metric |
 |---|---|
@@ -119,6 +121,7 @@ Run `$env:CARGO_BUILD_JOBS='2'; cargo test --release` (`27` unit tests across `s
 | `disasters::tests::deterministic_seeded_poisson_disasters_and_unsuppressed_fire_escalation` | Identical `rng_seed` replays match bit-for-bit under `1 - exp(-λ·Δt)`; unsuppressed fire escalates from `0.50` strictly toward `1.0` |
 | `iso_renderer::tests::renders_drone_shadows_aura_rings_congestion_tiles_and_compass_triad` | Ground contact shadows, `10.5u`/`8.5u` aura rings, congestion heat tiles, and `X/Y/Z` triad render cleanly |
 | `app::tests::camera_pan_reset_speed_cycle_and_shift_continuous_placement` | `W/A/S/D` pan, `[/]` speed cycle, `R` camera reset, `Shift+Click` continuous placement, and Shortcut tab verified |
+| `persistence::tests::pipeline_audit_identifies_bottleneck_wip_and_congestion_hotspots_with_json_csv_exports` | Stage-by-stage WIP/Little's Law cycle time, bottleneck diagnosis, A* congestion hotspots & JSON/CSV export roundtrips |
 | `tests/integration_r2.rs` | SQLite WAL save/load/delete roundtrip + zero tofu glyphs + copyright/About UI compliance |
 
 ## Citation & CRV Science Apps Hub
