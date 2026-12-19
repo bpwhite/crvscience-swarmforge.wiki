@@ -74,7 +74,7 @@ All single-key shortcuts automatically yield when typing in any text field (`!ct
 | `Secondary-Drag` | Pan viewport freely |
 | `Scroll Wheel` | Zoom camera (`6.0x..95.0x`) |
 | `Shift + Click` | Continuous bay placement while `Click Floor` mode is armed |
-| `Ctrl+K` / `Cmd+K` | Open keyboard-navigable (`Up`/`Down`/`Enter`) Command Palette across blueprints, overlays, speed presets, Pipeline Audit, Safety & Fleet Audit & KPI exports |
+| `Ctrl+K` / `Cmd+K` | Open keyboard-navigable (`Up`/`Down`/`Enter`) Command Palette across blueprints, overlays, speed presets, Pipeline Audit, Safety & Fleet Audit, Power & Thermal Audit, OEE & Tech ROI Audit & KPI exports |
 | `Esc` | Dismiss Command Palette / About -> Cancel placement mode -> Deselect entity |
 | `F1` | Toggle About & Shortcuts Cheat Sheet modal |
 
@@ -109,12 +109,16 @@ cargo run --release -- --headless-screenshot validation/view1.png --screenshot-v
 | `--export-audit-csv <PATH>` | — | Export stage-by-stage pipeline bottleneck, Little's Law WIP & A* corridor congestion audit CSV |
 | `--export-safety-json <PATH>` | — | Export Floor 1 Cryo-Foam spatial hazard coverage & per-class fleet health audit JSON |
 | `--export-safety-csv <PATH>` | — | Export Floor 1 Cryo-Foam spatial hazard coverage & per-class fleet health audit CSV |
+| `--export-power-json <PATH>` | — | Export multi-floor power balance, N-1 substation contingency & coolant thermal audit JSON |
+| `--export-power-csv <PATH>` | — | Export multi-floor power balance, N-1 substation contingency & coolant thermal audit CSV |
+| `--export-oee-json <PATH>` | — | Export ISO 22400 Overall Equipment Effectiveness (OEE) & Swarm Tech-Tree ROI audit JSON |
+| `--export-oee-csv <PATH>` | — | Export ISO 22400 Overall Equipment Effectiveness (OEE) & Swarm Tech-Tree ROI audit CSV |
 | `--headless-screenshot <PATH>` | — | Render `1600x1000` offscreen RGBA PNG without opening a window |
 | `--screenshot-view <1\|2\|3>` | `1` | Select preset camera/scene for `--headless-screenshot` |
 
 ## Validation Suite & Empirical Metrics
 
-Run `$env:CARGO_BUILD_JOBS='4'; cargo test --release` (`31` unit tests across `src/`, `2` integration tests in `tests/integration_r2.rs`):
+Run `$env:CARGO_BUILD_JOBS='4'; cargo test --release` (`33` unit tests across `src/`, `2` integration tests in `tests/integration_r2.rs`):
 
 | Test / Module | Verified Scientific / System Metric |
 |---|---|
@@ -126,6 +130,8 @@ Run `$env:CARGO_BUILD_JOBS='4'; cargo test --release` (`31` unit tests across `s
 | `app::tests::camera_pan_reset_speed_cycle_and_shift_continuous_placement` | `W/A/S/D` pan, `[/]` speed cycle, `R` camera reset, `Shift+Click` continuous placement, and Shortcut tab verified |
 | `persistence::tests::pipeline_audit_identifies_bottleneck_wip_and_congestion_hotspots_with_json_csv_exports` | Stage-by-stage WIP/Little's Law cycle time, bottleneck diagnosis, A* congestion hotspots & JSON/CSV export roundtrips |
 | `persistence::tests::safety_fleet_audit_measures_cryo_coverage_and_exports_json_csv` | Floor 1 `10.5u` Cryo-Foam spatial coverage, per-class fleet integrity & JSON/CSV audit exports |
+| `persistence::tests::power_thermal_audit_computes_floor_balance_n_minus_1_contingency_and_exports_json_csv` | Per-floor (`B1`–`F3`) power balance, N-1 substation contingency, coolant loop & JSON/CSV audit roundtrips |
+| `persistence::tests::oee_and_tech_roi_audit_computes_iso22400_oee_and_ranks_tech_upgrades_with_json_csv_exports` | ISO 22400 Availability/Performance/Quality OEE decomposition, Swarm/Robotics tech ROI ranking & JSON/CSV exports |
 | `tests/integration_r2.rs` | SQLite WAL save/load/delete roundtrip + zero tofu glyphs + copyright/About UI compliance |
 
 ## Citation & CRV Science Apps Hub
