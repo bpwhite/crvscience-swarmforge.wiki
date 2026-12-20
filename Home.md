@@ -74,7 +74,7 @@ All single-key shortcuts automatically yield when typing in any text field (`!ct
 | `Secondary-Drag` | Pan viewport freely |
 | `Scroll Wheel` | Zoom camera (`6.0x..95.0x`) |
 | `Shift + Click` | Continuous bay placement while `Click Floor` mode is armed |
-| `Ctrl+K` / `Cmd+K` | Open keyboard-navigable (`Up`/`Down`/`Enter`) Command Palette across blueprints, overlays, speed presets, Pipeline Audit, Safety & Fleet Audit, Power & Thermal Audit, OEE & Tech ROI Audit, Intralogistics & Contract ETA Audit & KPI exports |
+| `Ctrl+K` / `Cmd+K` | Open keyboard-navigable (`Up`/`Down`/`Enter`) Command Palette across blueprints, overlays, speed presets, Pipeline Audit, Safety & Fleet Audit, Power & Thermal Audit, OEE & Tech ROI Audit, Intralogistics & Contract ETA Audit, Predictive Reliability & Maintenance Audit & KPI exports |
 | `Esc` | Dismiss Command Palette / About -> Cancel placement mode -> Deselect entity |
 | `F1` | Toggle About & Shortcuts Cheat Sheet modal |
 
@@ -115,12 +115,14 @@ cargo run --release -- --headless-screenshot validation/view1.png --screenshot-v
 | `--export-oee-csv <PATH>` | — | Export ISO 22400 Overall Equipment Effectiveness (OEE) & Swarm Tech-Tree ROI audit CSV |
 | `--export-logistics-json <PATH>` | — | Export Floor 1 intralogistics octile transport spans, hauler capacity balance & B2B contract ETA audit JSON |
 | `--export-logistics-csv <PATH>` | — | Export Floor 1 intralogistics octile transport spans, hauler capacity balance & B2B contract ETA audit CSV |
+| `--export-reliability-json <PATH>` | — | Export predictive reliability, Poisson hazard MTBH, fleet/module maintenance utilization & at-risk asset audit JSON |
+| `--export-reliability-csv <PATH>` | — | Export predictive reliability, Poisson hazard MTBH, fleet/module maintenance utilization & at-risk asset audit CSV |
 | `--headless-screenshot <PATH>` | — | Render `1600x1000` offscreen RGBA PNG without opening a window |
 | `--screenshot-view <1\|2\|3>` | `1` | Select preset camera/scene for `--headless-screenshot` |
 
 ## Validation Suite & Empirical Metrics
 
-Run `$env:CARGO_BUILD_JOBS='4'; cargo test --release` (`34` unit tests across `src/`, `2` integration tests in `tests/integration_r2.rs`):
+Run `$env:CARGO_BUILD_JOBS='4'; cargo test --release` (`35` unit tests across `src/`, `2` integration tests in `tests/integration_r2.rs`):
 
 | Test / Module | Verified Scientific / System Metric |
 |---|---|
@@ -135,6 +137,7 @@ Run `$env:CARGO_BUILD_JOBS='4'; cargo test --release` (`34` unit tests across `s
 | `persistence::tests::power_thermal_audit_computes_floor_balance_n_minus_1_contingency_and_exports_json_csv` | Per-floor (`B1`–`F3`) power balance, N-1 substation contingency, coolant loop & JSON/CSV audit roundtrips |
 | `persistence::tests::oee_and_tech_roi_audit_computes_iso22400_oee_and_ranks_tech_upgrades_with_json_csv_exports` | ISO 22400 Availability/Performance/Quality OEE decomposition, Swarm/Robotics tech ROI ranking & JSON/CSV exports |
 | `persistence::tests::logistics_contract_audit_computes_octile_spans_hauler_balance_and_exports_json_csv` | Floor 1 stage-to-stage octile transport spans, tortuosity, AGV hauler vs. assembly balance, B2B contract ETAs & JSON/CSV exports |
+| `persistence::tests::reliability_maintenance_audit_computes_poisson_mtbh_queue_rho_and_exports_json_csv` | Continuous-time Poisson hazard MTBH, 60s/300s hazard probability, fleet/module maintenance utilization `rho`, CheerBot morale coverage, at-risk asset watchlist & JSON/CSV exports |
 | `tests/integration_r2.rs` | SQLite WAL save/load/delete roundtrip + zero tofu glyphs + copyright/About UI compliance |
 
 ## Citation & CRV Science Apps Hub
